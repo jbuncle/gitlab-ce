@@ -4,7 +4,7 @@ RUN  apk --update add openssl wget && rm -rf /var/cache/apk/*
 ARG VERSION=14.0.1-ce.0
 RUN wget -O gitlab.deb --content-disposition https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/buster/gitlab-ce_${VERSION}_amd64.deb/download.deb
 
-FROM ubuntu:22.10
+FROM ubuntu:22.04
 
 # Install required packages
 RUN apt-get update -q \
@@ -17,7 +17,7 @@ RUN apt-get update -q \
       tzdata \
       curl
 
-ENV TERM xterm
+ENV TERM=xterm
 
 # Install gitlab
 
@@ -65,4 +65,3 @@ ENTRYPOINT ["bash"]
 CMD [ "/usr/local/bin/wrapper"]
 
 RUN sed -i 's/\r$//' /usr/local/bin/wrapper
-
