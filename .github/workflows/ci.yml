@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Validate wrapper script
-        run: sh -n assets/wrapper
+        run: bash -n assets/wrapper
 
       - name: Build Docker image
         run: docker build .
